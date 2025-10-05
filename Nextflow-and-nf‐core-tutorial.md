@@ -47,20 +47,45 @@ workflow {
 
 If you are not generally excited by Nextflow or programming, then the good news is that it will still be working with Nexflow by using the developed pipelines at [nf-core](https://nf-co.re/). nf-core is a community effort to collect a curated set of analysis pipelines built using Nextflow. It provides highly automated and optimized pipelines that guarantee the reproducibility of results for their users. Single users profit from portable, documented, and easy-to-use workflows.
 
-Sure, not all analysis pipelines are available including genome assembly, but the good news is that a couple of raw reads-related pipelines are available, which can be used for our data. Then, let's take a look at it. 
+Sure, not all analysis pipelines are available, including genome assembly, but the good news is that a couple of related pipelines are available, which can be used for our data. Then, let's take a look at it. 
 
 > **Exercise**: You will find that there is considerable documentation on nf-core [here](https://nf-co.re/docs/usage/introduction). Also, please read carefully documentation of the nf-core [taxprofiler pipeline](https://nf-co.re/taxprofiler/1.2.2/)
 
-i believe that after reading the pipeline documentation, you can run it by yourself but here i will brief some hands-out
+i believe that after reading the pipeline documentation, you can run it by yourself but here i will brief some hands-on.
 
-Let's start from the very beginning using nf-core. We can use a pipeline line called [fetching](https://nf-co.re/fetchngs/1.12.0) to download the raw data from GeneBank. One advantage of using this pipeline is that it will prepare the metadata file for us after activating the falg ````--nf_core_pipeline taxprofiler````
+Let's start from the very beginning using nf-core. We can use a pipeline called [fetching](https://nf-co.re/fetchngs/1.12.0) to download the raw data from GeneBank. One advantage of using this pipeline is that it will prepare the metadata file for us after activating the falg ````--nf_core_pipeline taxprofiler````
+
+[![Open in Codespaces](https://github.com/codespaces/badge.svg)](https://github.com/codespaces/new?repo=assemkadry/AfricaBP-Biodiversity-Workshop&ref=main)
 
 
-> **Exercise** Try to download our sequencing raw reads for Aiptasia, which should now be available in the NCBI Sequence Read Archive (SRA) under the accession ```SRR32136522``` using the fetching pipeline. Feel free to download any raw reads that you may interested in.
-- if somehow it doesn't work or takes a longer time then we going to use this one ````SRX27526683```` for the Gram-positive bacteria *Bordetella pertussis*.
+> **Exercise** Try to download the sequencing raw reads from the previous Galaxy hands-on, which should now be available in the NCBI Sequence Read Archive (SRA) under the accessions ```SRR531818```: Pampa soil and ```SRR651839```: Anguil soil using the fetching pipeline. Feel free to download any raw reads that you may be interested in.
+
+<details>
+<summary>Hint</summary>
+
+````
+code ids.csv
+
+SRR531818
+SRR651839
+
+code nextflow.config
+
+process {
+  resourceLimits = [
+    cpus: 4,
+    memory: 15.GB
+    [
+}
+
+
+````
+</details>
+
 
 ````bash
-nextflow run nf-core/fetchngs  -profile conda --input input.csv --nf_core_pipeline taxprofiler --outdir raw_reads
+nextflow run nf-core/fetchngs -r 1.12.0 -c nextflow.config -profile docker --input ids.csv --nf_core_pipeline
+taxprofiler --outdir reads_NU
 ````
 
 - Did you notice that we can use the conda package management system by using the flag ````-profile conda````, another advantage of using Nextflow. 
