@@ -47,18 +47,17 @@ workflow {
 
 If you are not generally excited by Nextflow or programming, then the good news is that it will still be working with Nexflow by using the developed pipelines at [nf-core](https://nf-co.re/). nf-core is a community effort to collect a curated set of analysis pipelines built using Nextflow. It provides highly automated and optimized pipelines that guarantee the reproducibility of results for their users. Single users profit from portable, documented, and easy-to-use workflows.
 
-Sure, not all analysis pipelines are available, including genome assembly, but the good news is that a couple of related pipelines are available, which can be used for our data. Then, let's take a look at it. 
+Sure, not all analysis pipelines are available, but the good news is that a couple of related pipelines are available, which can be used for our data. Then, let's take a look at it. 
 
-> **Exercise**: You will find that there is considerable documentation on nf-core [here](https://nf-co.re/docs/usage/introduction). Also, please read carefully documentation of the nf-core [taxprofiler pipeline](https://nf-co.re/taxprofiler/1.2.2/)
+> **Exercise**: You will find that there is considerable documentation on nf-core [here](https://nf-co.re/docs/usage/introduction). Also, please read carefully the documentation of the nf-core [ampliseq pipeline](https://nf-co.re/ampliseq/2.14.0/)
 
-i believe that after reading the pipeline documentation, you can run it by yourself but here i will brief some hands-on.
+i believe that after reading the pipeline documentation, you can run it by yourself, but here i will brief some hands-on.
 
 Let's start from the very beginning using nf-core. We can use a pipeline called [fetching](https://nf-co.re/fetchngs/1.12.0) to download the raw data from GeneBank. One advantage of using this pipeline is that it will prepare the metadata file for us after activating the falg ````--nf_core_pipeline taxprofiler````
 
-[![Open in Codespaces](https://github.com/codespaces/badge.svg)](https://github.com/codespaces/new?repo=nextflow-io/nextflow/blob&ref=main)
+I'm going to use the codespace from the official training hands-on [Hello Nextflow](https://training.nextflow.io/nf-core/)
 
-
-> **Exercise** Try to download the sequencing raw reads from the previous Galaxy hands-on, which should now be available in the NCBI Sequence Read Archive (SRA) under the accessions ```SRR531818```: Pampa soil and ```SRR651839```: Anguil soil using the fetching pipeline. Feel free to download any raw reads that you may be interested in.
+> **Exercise** Try to download the sequencing some raw reads from a study about [sponge microbiome](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1333385), which should now be available in the NCBI Sequence Read Archive (SRA) under the accessions ```SRX30644328```, ```SRX30644329```, and ```SRX30644330``` using the fetching pipeline. Feel free to download any raw reads that you may be interested in.
 
 <details>
 <summary>Hint</summary>
@@ -66,8 +65,9 @@ Let's start from the very beginning using nf-core. We can use a pipeline called 
 ````
 code ids.csv
 
-SRR531818
-SRR651839
+SRX30644328
+SRX30644329
+SRX30644330
 
 code nextflow.config
 
@@ -75,7 +75,7 @@ process {
   resourceLimits = [
     cpus: 4,
     memory: 15.GB
-    [
+    ]
 }
 
 
@@ -84,31 +84,40 @@ process {
 
 
 ````bash
-nextflow run nf-core/fetchngs -r 1.12.0 -c nextflow.config -profile docker --input ids.csv --nf_core_pipeline
-taxprofiler --outdir reads_NU
+nextflow run nf-core/fetchngs -r 1.12.0 -c nextflow.config -profile docker --input ids.csv --nf_core_pipeline taxprofiler --outdir reads_NU
 ````
 
-- Did you notice that we can use the conda package management system by using the flag ````-profile conda````, another advantage of using Nextflow. 
+- Notice that we can use the conda package management system by using the flag ````-profile conda````, another advantage of using Nextflow. 
 
-- Now, let's run the nf-core [taxprofiler pipeline](https://nf-co.re/taxprofiler/1.2.2/), but before we need to download a database that important to taxnomy classy the reads. For simplicity, we will download the smallest database, the Viral collection of [Kraken2 databases](https://benlangmead.github.io/aws-indexes/k2).
+- Now, let's run the nf-core [ampliseq pipeline](https://nf-co.re/ampliseq/2.14.0/), but before we need to prepare the sample sheet first ```samplesheet.tsv``` as follows:
 
 ````bash
-wget https://genome-idx.s3.amazonaws.com/kraken/k2_viral_20241228.tar.gz
-````
-- Then, you need to create a ````databases.csv```` file as following.
+code samplesheet.tsv
+
+sampleID	forwardReads	reverseReads	run
+SRX30644328	reads_NU/fastq/SRX30644328_SRR35570981_1.fastq.gz	reads_NU/fastq/SRX30644328_SRR35570981_2.fastq.gz	1
+SRX30644329	reads_NU/fastq/SRX30644329_SRR35570980_1.fastq.gz	reads_NU/fastq/SRX30644329_SRR35570980_2.fastq.gz	2
+SRX30644330	reads_NU/fastq/SRX30644330_SRR35570979_1.fastq.gz	reads_NU/fastq/SRX30644330_SRR35570979_2.fastq.gz	3
 
 ````
-tool,db_name,db_params,db_path
-kraken2,db2,--quick,/workspace/gitpod/hello-nextflow/k2_viral_20241228.tar.gz
-````
 
-- Finally run the pipeline
 
 ````bash
-nextflow run nf-core/taxprofiler -r 1.2.2  -profile docker --input raw_reads/samplesheet/samplesheet.csv --databases ./databases.csv --outdir Aip_taxpro --run_kraken2  --run_krona --perform_longread_qc --perform_longread_hostremoval False --save_analysis_ready_fastqs
+nextflow run nf-core/ampliseq -r 2.14.0  -profile docker -c nextflow.config --FW_primer "GTGCCAGCMGCCGCGGTAA" --RV_primer "GGACTACHVGGGTWTCTAAT" --input samplesheet.tsv --outdir NU_16S --filter_ssu arc,mito,euk --kraken2_ref_taxonomy silva=138 --skip_cutadapt --skip_dada_taxonomy
 ````
 
-- This command will produce massive intermediate files, so running on a Gitpode instance may not be possible. So I already set and tested it and placed the results ````/home/bio16840/Results/Aip_taxpro/```` on SequAna's server, i used kraken2 ```core_nt Database``` for this run.
+- While it's running, let's discuss the used arguments (options).
 
 
-> **Exercise**: While we wait let's try to generate the DAG graph for ````nf-core/fetchngs```` and ````nf-core/taxprofiler```` pipelines.
+> **Exercise**: While we wait let's try to generate the DAG graph for ```nf-core/fetchngs``` and ```nf-core/ampliseq``` pipelines.
+
+> **Exercise**: Download and explore the results directory ``` NU_16S```.
+
+
+<details>
+<summary>Hint</summary>
+````
+zip NU_16S
+````
+</details>
+
