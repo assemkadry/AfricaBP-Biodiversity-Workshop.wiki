@@ -55,7 +55,7 @@ i believe that after reading the pipeline documentation, you can run it by yours
 
 Let's start from the very beginning using nf-core. We can use a pipeline called [fetching](https://nf-co.re/fetchngs/1.12.0) to download the raw data from GeneBank. One advantage of using this pipeline is that it will prepare the metadata file for us after activating the falg ````--nf_core_pipeline taxprofiler````
 
-[![Open in Codespaces](https://github.com/codespaces/badge.svg)](https://github.com/codespaces/new?repo=assemkadry/AfricaBP-Biodiversity-Workshop&ref=main)
+[![Open in Codespaces](https://github.com/codespaces/badge.svg)](https://github.com/codespaces/new?repo=nextflow-io/nextflow/blob&ref=main)
 
 
 > **Exercise** Try to download the sequencing raw reads from the previous Galaxy hands-on, which should now be available in the NCBI Sequence Read Archive (SRA) under the accessions ```SRR531818```: Pampa soil and ```SRR651839```: Anguil soil using the fetching pipeline. Feel free to download any raw reads that you may be interested in.
