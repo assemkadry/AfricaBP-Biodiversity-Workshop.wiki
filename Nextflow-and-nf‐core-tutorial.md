@@ -45,17 +45,17 @@ workflow {
 
 # nf-core
 
-If you are not generally excited by Nextflow or programming, then the good news is that it will still be working with Nexflow by using the developed pipelines at [nf-core](https://nf-co.re/). nf-core is a community effort to collect a curated set of analysis pipelines built using Nextflow. It provides highly automated and optimized pipelines that guarantee the reproducibility of results for their users. Single users profit from portable, documented, and easy-to-use workflows.
+If you are not generally excited by Nextflow or programming, then the good news is that it will still be working with Nexflow by using the developed pipelines at [nf-core](https://nf-co.re/). nf-core is a community effort to collect a curated set of analysis pipelines built using Nextflow. It provides highly automated and optimized pipelines that guarantee the reproducibility of results for its users. Single users profit from portable, documented, and easy-to-use workflows.
 
 Sure, not all analysis pipelines are available, but the good news is that a couple of related pipelines are available, which can be used for our data. Then, let's take a look at it. 
 
 > **Exercise**: You will find that there is considerable documentation on nf-core [here](https://nf-co.re/docs/usage/introduction). Also, please read carefully the documentation of the nf-core [ampliseq pipeline](https://nf-co.re/ampliseq/2.14.0/)
 
-I believe that after reading the pipeline documentation, you can run it by yourself, but here i will brief some hands-on.
+I believe that after reading the pipeline documentation, you can run it by yourself, but here I will provide some hands-on.
 
 Let's start from the very beginning using nf-core. We can use a pipeline called [fetching](https://nf-co.re/fetchngs/1.12.0) to download the raw data from GeneBank. One advantage of using this pipeline is that it will prepare the metadata file for us after activating the falg ````--nf_core_pipeline taxprofiler````
 
-I'm going to use the codespace from the official training hands-on [Hello nf-core](https://training.nextflow.io/nf-core/)
+I'm going to use the codespace from the official training hands-on [Hello nf-core](https://training.nextflow.io/latest/hello_nf-core/)
 
 > **Exercise** Try to download the sequencing of some raw reads from a study about [sponge microbiome](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1333385), which should now be available in the NCBI Sequence Read Archive (SRA) under the accessions ```SRX30644328```, ```SRX30644329```, and ```SRX30644330``` using the fetching pipeline. Feel free to download any raw reads that you may be interested in.
 
