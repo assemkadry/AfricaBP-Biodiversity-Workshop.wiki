@@ -116,6 +116,7 @@ nextflow run nf-core/ampliseq -r 2.14.0  -profile docker -c nextflow.config --FW
 
 <details>
 <summary>Hint</summary>
+
 ````
 zip NU_16S
 ````
